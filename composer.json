@@ -12,7 +12,8 @@
         "files": [
             "config/helpers.php",
             "helpers/barang_helpers.php",
-            "helpers/kriteria_helpers.php"
+            "helpers/kriteria_helpers.php",
+            "helpers/bobot_helpers.php"
         ]
     },
     "autoload-dev": {

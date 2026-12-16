@@ -17,7 +17,7 @@
 | ----- | ----- | ----- | ----- | 
 | **Fase 1** | Fondasi, Database, & Keamanan Inti | `[x] Selesai` | Struktur folder `MPP_C45`, skema SQL `atk`, koneksi PDO, helper keamanan (OWASP), & sistem Login/RBAC. | 
 | **Fase 2** | Layout UI & Data Master | `[x] Selesai` | Template Bootstrap 5 responsif, CRUD Barang (+ Import CSV), serta CRUD 5 Kriteria & 50 Subkriteria. | 
-| **Fase 3** | Pembobotan & Transformasi Data | `[ ] Belum Selesai` | Form pembobotan interaktif (jQuery auto-fill), penyimpanan bobot, & konversi otomatis ke biner (`1`/`0`). | 
+| **Fase 3** | Pembobotan & Transformasi Data | `[x] Selesai` | Form pembobotan interaktif (jQuery auto-fill), penyimpanan bobot, & konversi otomatis ke biner (`1`/`0`). | 
 | **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[ ] Belum Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
 | **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[ ] Belum Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
 | **Fase 6** | Dashboard, Laporan, & QA Audit | `[ ] Belum Selesai` | Grafik analitik Dashboard, modul cetak/export laporan, serta audit akhir Clean Code & OWASP. | 
@@ -76,17 +76,17 @@
 *Tujuan: Menghubungkan data barang dengan kriteria penilaian dan menyiapkan dataset siap olah untuk C4.5.*
 
 * **Task 3.1: Antarmuka Pembobotan Interaktif (`modules/bobot/index.php` & `assets/js/bobot.js`)**
-  * [ ] Buat form pemilihan barang, 5 dropdown subkriteria (`K001`–`K005`), dan input/select `Status Aktual` (`Layak` / `Tidak Layak`).
-  * [ ] Implementasikan jQuery agar saat subkriteria dipilih, input nilai bobot (`0.1`–`1.0`) terisi otomatis secara *real-time*.
+  * [x] Buat form pemilihan barang, 5 dropdown subkriteria (`K001`–`K005`), dan input/select `Status Aktual` (`Layak` / `Tidak Layak`).
+  * [x] Implementasikan jQuery agar saat subkriteria dipilih, input nilai bobot (`0.1`–`1.0`) terisi otomatis secara *real-time*.
 
 * **Task 3.2: Backend Simpan Bobot & Binarisasi (`modules/bobot/proses.php`)**
-  * [ ] Bungkus proses penyimpanan ke dalam *Database Transaction* (`beginTransaction()`).
-  * [ ] Simpan nilai desimal ke `nilai_bobot_barang` dan label ke `status_aktual_barang`.
-  * [ ] Jalankan konversi otomatis ($v \ge 0.5 \rightarrow 1$, $v < 0.5 \rightarrow 0$) dan simpan ke tabel `transformasi_data`.
-  * [ ] Tampilkan tabel pratinjau hasil transformasi biner di halaman bobot.
+  * [x] Bungkus proses penyimpanan ke dalam *Database Transaction* (`beginTransaction()`).
+  * [x] Simpan nilai desimal ke `nilai_bobot_barang` dan label ke `status_aktual_barang`.
+  * [x] Jalankan konversi otomatis ($v \ge 0.5 \rightarrow 1$, $v < 0.5 \rightarrow 0$) dan simpan ke tabel `transformasi_data`.
+  * [x] Tampilkan tabel pratinjau hasil transformasi biner di halaman bobot.
 
 **Definition of Done (DoD) Fase 3:**
-* [ ] Setiap kali Admin menyimpan/mengubah bobot suatu barang, tabel `transformasi_data` otomatis terbarui secara akurat.
+* [x] Setiap kali Admin menyimpan/mengubah bobot suatu barang, tabel `transformasi_data` otomatis terbarui secara akurat.
 
 ---
 
