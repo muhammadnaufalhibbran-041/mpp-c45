@@ -465,3 +465,90 @@ function renderTreeHtml(array $node): void
     }
     echo '</ul></li>';
 }
+
+/**
+ * Predict class label for one barang row using the decision tree.
+ *
+ * @param array<string, mixed> $row
+ * @param array<string, mixed> $tree
+ */
+function prediksiBarang(array $row, array $tree): string
+{
+    $node = $tree;
+
+    while (($node['type'] ?? '') === 'node') {
+        $attribute = (string) ($node['attribute'] ?? '');
+        $value = (string) ((int) ($row[$attribute] ?? 0));
+        $branches = $node['branches'] ?? [];
+
+        if (!is_array($branches) || !isset($branches[$value]) || !is_array($branches[$value])) {
+            return kelasMayoritasFromNode($node);
+        }
+
+        $node = $branches[$value];
+    }
+
+    $decision = (string) ($node['decision'] ?? 'Layak');
+    return in_array($decision, ['Layak', 'Tidak Layak'], true) ? $decision : 'Layak';
+}
+
+/**
+ * @param array<string, mixed> $node
+ */
+function kelasMayoritasFromNode(array $node): string
+{
+    $layak = (int) ($node['layak'] ?? 0);
+    $tidakLayak = (int) ($node['tidak_layak'] ?? 0);
+    return $tidakLayak > $layak ? 'Tidak Layak' : 'Layak';
+}
+
+/**
+ * Build confusion matrix and derived metrics (Layak = positive class).
+ *
+ * @param list<array{status_aktual: string, status_prediksi: string}> $rows
+ * @return array{
+ *   tp: int, tn: int, fp: int, fn: int,
+ *   accuracy: float, precision: float, recall: float, f1_score: float
+ * }
+ */
+function hitungConfusionMatrix(array $rows): array
+{
+    $tp = 0;
+    $tn = 0;
+    $fp = 0;
+    $fn = 0;
+
+    foreach ($rows as $row) {
+        $aktual = (string) ($row['status_aktual'] ?? '');
+        $prediksi = (string) ($row['status_prediksi'] ?? '');
+
+        if ($aktual === 'Layak' && $prediksi === 'Layak') {
+            $tp++;
+        } elseif ($aktual === 'Tidak Layak' && $prediksi === 'Tidak Layak') {
+            $tn++;
+        } elseif ($aktual === 'Tidak Layak' && $prediksi === 'Layak') {
+            $fp++;
+        } elseif ($aktual === 'Layak' && $prediksi === 'Tidak Layak') {
+            $fn++;
+        }
+    }
+
+    $total = $tp + $tn + $fp + $fn;
+    $accuracy = $total === 0 ? 0.0 : (($tp + $tn) / $total) * 100;
+    $precision = ($tp + $fp) === 0 ? 0.0 : ($tp / ($tp + $fp)) * 100;
+    $recall = ($tp + $fn) === 0 ? 0.0 : ($tp / ($tp + $fn)) * 100;
+    $f1 = ($precision + $recall) == 0.0
+        ? 0.0
+        : 2 * (($precision * $recall) / ($precision + $recall));
+
+    return [
+        'tp'        => $tp,
+        'tn'        => $tn,
+        'fp'        => $fp,
+        'fn'        => $fn,
+        'accuracy'  => $accuracy,
+        'precision' => $precision,
+        'recall'    => $recall,
+        'f1_score'  => $f1,
+    ];
+}

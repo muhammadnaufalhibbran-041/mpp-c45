@@ -43,6 +43,8 @@ if (!function_exists('renderNavItem')) {
                 renderNavItem('bobot', url('modules/bobot/index.php'), 'bi-sliders', 'Pembobotan', $activeMenu);
                 renderNavItem('analisa', url('modules/analisa/pilih_barang.php'), 'bi-diagram-3', 'Analisa C4.5', $activeMenu);
             }
+
+            renderNavItem('permintaan', url('modules/permintaan/index.php'), 'bi-cart-check', 'Permintaan', $activeMenu);
             ?>
         </ul>
     </nav>

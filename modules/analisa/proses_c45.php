@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Run C4.5 on filtered training data and persist hasil_perhitungan (admin).
+ * Run C4.5, persist hasil_perhitungan, predict labels, compute confusion matrix.
  */
 
 require_once __DIR__ . '/../../config/auth_check.php';
@@ -32,12 +32,14 @@ try {
     $nodeCounter = 1;
     $atribut = array_keys(C45_ATTRIBUTES);
     $tree = bangunPohonC45($dataset, $atribut, 'ROOT', $nodeCounter, $hasilRows);
+    $predictions = buildPredictions($dataset, $tree);
+    $metrics = hitungConfusionMatrix($predictions);
 
-    persistHasilC45($hasilRows, $tree, count($dataset));
+    persistHasilC45($hasilRows, $tree, $predictions, $metrics, count($dataset));
     redirectWithFlash(
         url('modules/analisa/hasil.php'),
         'success',
-        'Perhitungan C4.5 selesai. Pohon keputusan berhasil dibentuk.'
+        'Perhitungan C4.5 dan evaluasi Confusion Matrix selesai.'
     );
 } catch (Throwable $e) {
     error_log('proses_c45 failed: ' . $e->getMessage());
@@ -62,11 +64,38 @@ function fetchFilteredDataset(): array
 }
 
 /**
+ * @param list<array<string, mixed>> $dataset
+ * @param array<string, mixed> $tree
+ * @return list<array{kode_brg: string, status_aktual: string, status_prediksi: string}>
+ */
+function buildPredictions(array $dataset, array $tree): array
+{
+    $predictions = [];
+    foreach ($dataset as $row) {
+        $prediksi = prediksiBarang($row, $tree);
+        $predictions[] = [
+            'kode_brg'         => (string) $row['kode_brg'],
+            'status_aktual'    => (string) $row['status_aktual'],
+            'status_prediksi'  => $prediksi,
+        ];
+    }
+
+    return $predictions;
+}
+
+/**
  * @param list<array<string, mixed>> $hasilRows
  * @param array<string, mixed> $tree
+ * @param list<array{kode_brg: string, status_aktual: string, status_prediksi: string}> $predictions
+ * @param array<string, float|int> $metrics
  */
-function persistHasilC45(array $hasilRows, array $tree, int $jumlahData): void
-{
+function persistHasilC45(
+    array $hasilRows,
+    array $tree,
+    array $predictions,
+    array $metrics,
+    int $jumlahData
+): void {
     $pdo = db();
     $pdo->beginTransaction();
 
@@ -98,6 +127,18 @@ function persistHasilC45(array $hasilRows, array $tree, int $jumlahData): void
             ]);
         }
 
+        $updatePrediksi = $pdo->prepare(
+            'UPDATE transformasi_data
+             SET status_prediksi = :status_prediksi
+             WHERE kode_brg = :kode_brg'
+        );
+        foreach ($predictions as $item) {
+            $updatePrediksi->execute([
+                'status_prediksi' => $item['status_prediksi'],
+                'kode_brg'        => $item['kode_brg'],
+            ]);
+        }
+
         $pdo->commit();
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {
@@ -108,8 +149,10 @@ function persistHasilC45(array $hasilRows, array $tree, int $jumlahData): void
 
     $_SESSION['tree_structure'] = $tree;
     $_SESSION['tree_rules'] = pohonKeAturan($tree);
+    $_SESSION['confusion_matrix'] = $metrics;
+    $_SESSION['prediction_rows'] = $predictions;
     $_SESSION['tree_meta'] = [
-        'jumlah_data'   => $jumlahData,
-        'generated_at'  => date('Y-m-d H:i:s'),
+        'jumlah_data'  => $jumlahData,
+        'generated_at' => date('Y-m-d H:i:s'),
     ];
 }

@@ -19,7 +19,7 @@
 | **Fase 2** | Layout UI & Data Master | `[x] Selesai` | Template Bootstrap 5 responsif, CRUD Barang (+ Import CSV), serta CRUD 5 Kriteria & 50 Subkriteria. | 
 | **Fase 3** | Pembobotan & Transformasi Data | `[x] Selesai` | Form pembobotan interaktif (jQuery auto-fill), penyimpanan bobot, & konversi otomatis ke biner (`1`/`0`). | 
 | **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[x] Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
-| **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[ ] Belum Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
+| **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[x] Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
 | **Fase 6** | Dashboard, Laporan, & QA Audit | `[ ] Belum Selesai` | Grafik analitik Dashboard, modul cetak/export laporan, serta audit akhir Clean Code & OWASP. | 
 
 ## Detail Rencana Kerja & Checklist per Fase
@@ -117,20 +117,20 @@
 *Tujuan: Mengukur akurasi model klasifikasi dan menghubungkan hasil barang layak ke operasional permintaan gudang.*
 
 * **Task 5.1: Klasifikasi Otomatis & Confusion Matrix (`modules/analisa/proses_c45.php` & `hasil.php`)**
-  * [ ] Jalankan fungsi prediksi menggunakan *rule* pohon keputusan yang terbentuk untuk mengisi kolom `transformasi_data.status_prediksi`.
-  * [ ] Hitung komponen **TP, TN, FP, FN** serta metrik **Accuracy, Precision, Recall, dan F1-Score**, lalu tampilkan dalam kartu metrik Bootstrap.
+  * [x] Jalankan fungsi prediksi menggunakan *rule* pohon keputusan yang terbentuk untuk mengisi kolom `transformasi_data.status_prediksi`.
+  * [x] Hitung komponen **TP, TN, FP, FN** serta metrik **Accuracy, Precision, Recall, dan F1-Score**, lalu tampilkan dalam kartu metrik Bootstrap.
 
 * **Task 5.2: Modul Permintaan Barang oleh User (`modules/permintaan/index.php`)**
-  * [ ] Tampilkan form pengajuan barang khusus untuk stok yang berstatus prediksi **`Layak`** dan stok `> 0`.
-  * [ ] Validasi jumlah permintaan tidak melebihi stok tersedia di sisi frontend (jQuery) dan backend (PHP).
+  * [x] Tampilkan form pengajuan barang khusus untuk stok yang berstatus prediksi **`Layak`** dan stok `> 0`.
+  * [x] Validasi jumlah permintaan tidak melebihi stok tersedia di sisi frontend (jQuery) dan backend (PHP).
 
 * **Task 5.3: Modul Persetujuan Permintaan oleh Admin (`modules/permintaan/proses.php`)**
-  * [ ] Admin dapat menyetujui (**Terima**) atau menolak (**Tolak**) pengajuan User.
-  * [ ] Jika diterima, jalankan transaksi database untuk mengubah status permintaan dan memotong `barang.stok` secara atomik.
+  * [x] Admin dapat menyetujui (**Terima**) atau menolak (**Tolak**) pengajuan User.
+  * [x] Jika diterima, jalankan transaksi database untuk mengubah status permintaan dan memotong `barang.stok` secara atomik.
 
 **Definition of Done (DoD) Fase 5:**
-* [ ] Confusion Matrix menampilkan persentase akurasi model dengan benar.
-* [ ] Pengajuan barang oleh User hingga persetujuan Admin berjalan mulus dan stok barang berkurang sesuai jumlah yang disetujui.
+* [x] Confusion Matrix menampilkan persentase akurasi model dengan benar.
+* [x] Pengajuan barang oleh User hingga persetujuan Admin berjalan mulus dan stok barang berkurang sesuai jumlah yang disetujui.
 
 ---
 
