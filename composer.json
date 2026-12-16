@@ -1,0 +1,26 @@
+{
+    "name": "mpp/c45-inventory",
+    "description": "Sistem Informasi Inventory Gudang & Klasifikasi C4.5",
+    "type": "project",
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "files": [
+            "config/helpers.php",
+            "helpers/barang_helpers.php",
+            "helpers/kriteria_helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

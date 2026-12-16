@@ -38,6 +38,16 @@ function requireLogin(): void
 }
 
 /**
+ * Check whether a role is in the allowed list (pure helper for tests/RBAC).
+ *
+ * @param list<string> $allowedRoles
+ */
+function roleIsAllowed(string $role, array $allowedRoles): bool
+{
+    return in_array($role, $allowedRoles, true);
+}
+
+/**
  * Require one of the allowed roles; otherwise respond with HTTP 403.
  *
  * @param list<string> $allowedRoles
@@ -48,7 +58,7 @@ function requireRole(array $allowedRoles): void
 
     $role = (string) ($_SESSION['role'] ?? '');
 
-    if (in_array($role, $allowedRoles, true)) {
+    if (roleIsAllowed($role, $allowedRoles)) {
         return;
     }
 

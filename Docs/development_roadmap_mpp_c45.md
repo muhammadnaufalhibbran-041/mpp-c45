@@ -16,7 +16,7 @@
 | Fase | Fokus Utama | Status Fase | Output / Deliverable Utama | 
 | ----- | ----- | ----- | ----- | 
 | **Fase 1** | Fondasi, Database, & Keamanan Inti | `[x] Selesai` | Struktur folder `MPP_C45`, skema SQL `atk`, koneksi PDO, helper keamanan (OWASP), & sistem Login/RBAC. | 
-| **Fase 2** | Layout UI & Data Master | `[ ] Belum Selesai` | Template Bootstrap 5 responsif, CRUD Barang (+ Import CSV), serta CRUD 5 Kriteria & 50 Subkriteria. | 
+| **Fase 2** | Layout UI & Data Master | `[x] Selesai` | Template Bootstrap 5 responsif, CRUD Barang (+ Import CSV), serta CRUD 5 Kriteria & 50 Subkriteria. | 
 | **Fase 3** | Pembobotan & Transformasi Data | `[ ] Belum Selesai` | Form pembobotan interaktif (jQuery auto-fill), penyimpanan bobot, & konversi otomatis ke biner (`1`/`0`). | 
 | **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[ ] Belum Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
 | **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[ ] Belum Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
@@ -54,20 +54,20 @@
 *Tujuan: Membangun antarmuka pengguna yang konsisten serta pengelolaan data master barang dan kriteria.*
 
 * **Task 2.1: Komponen Layout Reusable (`includes/`)**
-  * [ ] Buat `header.php`, `sidebar.php` (menu dinamis sesuai role), `navbar.php`, dan `footer.php` yang memuat Bootstrap 5, jQuery, dan DataTables.
+  * [x] Buat `header.php`, `sidebar.php` (menu dinamis sesuai role), `navbar.php`, dan `footer.php` yang memuat Bootstrap 5, jQuery, dan DataTables.
 
 * **Task 2.2: Modul Master Barang (`modules/barang/`)**
-  * [ ] Buat tampilan tabel barang dengan jQuery DataTables.
-  * [ ] Buat fitur Tambah, Edit (via Bootstrap Modal), dan Hapus barang (dengan validasi CSRF).
-  * [ ] Buat fitur **Import CSV** menggunakan `fgetcsv()` lengkap dengan validasi MIME type dan ukuran file.
+  * [x] Buat tampilan tabel barang dengan jQuery DataTables.
+  * [x] Buat fitur Tambah, Edit (via Bootstrap Modal), dan Hapus barang (dengan validasi CSRF).
+  * [x] Buat fitur **Import CSV** menggunakan `fgetcsv()` lengkap dengan validasi MIME type dan ukuran file.
 
 * **Task 2.3: Modul Master Kriteria & Subkriteria (`modules/kriteria/`)**
-  * [ ] Tampilkan 5 kriteria utama beserta daftar 10 subkriteria dan nilai bobotnya (`0.1`–`1.0`).
-  * [ ] Sediakan fitur kelola (CRUD) kriteria/subkriteria untuk Admin.
+  * [x] Tampilkan 5 kriteria utama beserta daftar 10 subkriteria dan nilai bobotnya (`0.1`–`1.0`).
+  * [x] Sediakan fitur kelola (CRUD) kriteria/subkriteria untuk Admin.
 
 **Definition of Done (DoD) Fase 2:**
-* [ ] Seluruh operasi CRUD Barang dan Kriteria berjalan lancar tanpa *SQL Injection* atau *XSS*.
-* [ ] Admin dapat mengimpor puluhan data barang sekaligus melalui file `.csv`.
+* [x] Seluruh operasi CRUD Barang dan Kriteria berjalan lancar tanpa *SQL Injection* atau *XSS*.
+* [x] Admin dapat mengimpor puluhan data barang sekaligus melalui file `.csv`.
 
 ---
 
