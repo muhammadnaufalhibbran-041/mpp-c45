@@ -45,6 +45,7 @@ if (!function_exists('renderNavItem')) {
             }
 
             renderNavItem('permintaan', url('modules/permintaan/index.php'), 'bi-cart-check', 'Permintaan', $activeMenu);
+            renderNavItem('laporan', url('modules/laporan/index.php'), 'bi-printer', 'Laporan', $activeMenu);
             ?>
         </ul>
     </nav>

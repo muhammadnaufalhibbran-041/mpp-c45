@@ -20,7 +20,7 @@
 | **Fase 3** | Pembobotan & Transformasi Data | `[x] Selesai` | Form pembobotan interaktif (jQuery auto-fill), penyimpanan bobot, & konversi otomatis ke biner (`1`/`0`). | 
 | **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[x] Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
 | **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[x] Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
-| **Fase 6** | Dashboard, Laporan, & QA Audit | `[ ] Belum Selesai` | Grafik analitik Dashboard, modul cetak/export laporan, serta audit akhir Clean Code & OWASP. | 
+| **Fase 6** | Dashboard, Laporan, & QA Audit | `[x] Selesai` | Grafik analitik Dashboard, modul cetak/export laporan, serta audit akhir Clean Code & OWASP. | 
 
 ## Detail Rencana Kerja & Checklist per Fase
 
@@ -139,14 +139,14 @@
 *Tujuan: Menyempurnakan tampilan ringkasan eksekutif, fitur cetak laporan, dan memastikan kualitas kode sesuai `AI_RULES.md`.*
 
 * **Task 6.1: Dashboard Utama (`modules/dashboard/index.php`)**
-  * [ ] Tampilkan kartu statistik ringkas (Total Barang, Barang Layak, Barang Tidak Layak, Permintaan Pending) dan grafik distribusi kelayakan menggunakan Chart.js.
+  * [x] Tampilkan kartu statistik ringkas (Total Barang, Barang Layak, Barang Tidak Layak, Permintaan Pending) dan grafik distribusi kelayakan menggunakan Chart.js.
 
 * **Task 6.2: Modul Laporan (`modules/laporan/index.php`)**
-  * [ ] Sediakan tab/pilihan laporan: Laporan Stok Barang, Laporan Hasil Klasifikasi C4.5, dan Laporan Riwayat Permintaan.
-  * [ ] Tambahkan stylesheet `@media print` serta tombol Export Excel/PDF via DataTables.
+  * [x] Sediakan tab/pilihan laporan: Laporan Stok Barang, Laporan Hasil Klasifikasi C4.5, dan Laporan Riwayat Permintaan.
+  * [x] Tambahkan stylesheet `@media print` serta tombol Export Excel/PDF via DataTables.
 
 * **Task 6.3: Final Security & Clean Code Audit**
-  * [ ] Lakukan pengecekan menyeluruh berdasarkan *Self-Review Checklist* di `AI_RULES.md` (Prepared Statements, fungsi `e()`, token CSRF, validasi role, dan kebersihan fungsi).
+  * [x] Lakukan pengecekan menyeluruh berdasarkan *Self-Review Checklist* di `AI_RULES.md` (Prepared Statements, fungsi `e()`, token CSRF, validasi role, dan kebersihan fungsi).
 
 **Definition of Done (DoD) Fase 6:**
-* [ ] Seluruh fitur berjalan stabil di PHP 8.1+ tanpa *Notice/Warning*, siap dipresentasikan atau di-deploy ke server lokal/produksi.
+* [x] Seluruh fitur berjalan stabil di PHP 8.1+ tanpa *Notice/Warning*, siap dipresentasikan atau di-deploy ke server lokal/produksi.

@@ -85,3 +85,37 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+@media print {
+    .app-sidebar,
+    .navbar,
+    .no-print,
+    .dt-buttons,
+    .dataTables_filter,
+    .dataTables_length,
+    .dataTables_paginate,
+    .dataTables_info {
+        display: none !important;
+    }
+
+    .app-body,
+    .app-content,
+    #wrapper,
+    main {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .report-print-area,
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}
+

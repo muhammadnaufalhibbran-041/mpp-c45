@@ -105,9 +105,11 @@ AI Agent **DILARANG** menghasilkan kode yang memiliki celah keamanan berikut:
 ## 3. Checklist Verifikasi Mandiri AI Agent (Self-Review)
 
 Sebelum menyelesaikan setiap tugas pembuatan/perubahan kode, AI Agent wajib memastikan:
-- [ ] Nama folder proyek (`MPP_C45`) dan nama database (`atk`) telah sesuai.
-- [ ] Tidak ada query SQL tanpa *Prepared Statement*.
-- [ ] Semua variabel yang dicetak di HTML menggunakan fungsi `e()`.
-- [ ] Semua form `POST` memiliki pengecekan `csrf_token` dan pengecekan hak akses `requireRole()`.
-- [ ] Tidak ada kode duplikat yang seharusnya bisa dijadikan fungsi helper atau komponen `includes/`.
-- [ ] Perhitungan C4.5 aman dari pembagian nol (`DivisionByZeroError`) dan nilai logaritma nol (`NAN`).
+- [x] Nama folder proyek (`MPP_C45`) dan nama database (`atk`) telah sesuai.
+- [x] Tidak ada query SQL tanpa *Prepared Statement*.
+- [x] Semua variabel yang dicetak di HTML menggunakan fungsi `e()`.
+- [x] Semua form `POST` memiliki pengecekan `csrf_token` dan pengecekan hak akses `requireRole()`.
+- [x] Tidak ada kode duplikat yang seharusnya bisa dijadikan fungsi helper atau komponen `includes/`.
+- [x] Perhitungan C4.5 aman dari pembagian nol (`DivisionByZeroError`) dan nilai logaritma nol (`NAN`).
+
+> **Audit Fase 6 (2026-12-16):** Semua `proses*.php` memakai CSRF + `requireRole`/`requireLogin`; input laporan `tab` di-whitelist; tidak ditemukan query SQL dengan interpolasi variabel user; PHPUnit 43 tests hijau.
