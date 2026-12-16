@@ -19,9 +19,9 @@ $(function () {
             order: [],
             dom: 'Bfrtip',
             buttons: [
-                { extend: 'excelHtml5', title: title, className: 'btn btn-sm btn-outline-success' },
-                { extend: 'pdfHtml5', title: title, className: 'btn btn-sm btn-outline-danger', orientation: 'landscape' },
-                { extend: 'print', title: title, className: 'btn btn-sm btn-outline-secondary' }
+                { extend: 'excelHtml5', title: title, className: 'btn btn-sm btn-success' },
+                { extend: 'pdfHtml5', title: title, className: 'btn btn-sm btn-danger', orientation: 'landscape' },
+                { extend: 'print', title: title, className: 'btn btn-sm btn-secondary' }
             ],
             language: {
                 url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/id.json'

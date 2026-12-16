@@ -278,3 +278,15 @@ INSERT INTO `subkriteria` (`kode_kriteria`, `nama_subkriteria`, `nilai_bobot`) V
 ('K005', '9–12 Bulan', 0.8),
 ('K005', '1–2 Tahun', 0.9),
 ('K005', '> 2 Tahun / Non-Expired', 1.0);
+
+-- =============================================================================
+-- SEED DATASET 65 BARANG + BOBOT + TRANSFORMASI
+-- Sumber: Docs/tabel_nilai_dan_hasil_barang_c4_5.md
+-- File SQL lengkap: database/seed_barang_c45.sql
+-- Regenerasi + import: php database/build_seed_barang_c45.php
+-- =============================================================================
+-- Setelah import skema ini, jalankan juga:
+--   mysql -u root atk < database/seed_barang_c45.sql
+-- atau:
+--   php database/build_seed_barang_c45.php
+

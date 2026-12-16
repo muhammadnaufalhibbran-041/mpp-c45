@@ -41,15 +41,26 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <p class="text-muted mb-0">Kelola 5 kriteria utama dan subkriteria bobot (0.1–1.0).</p>
+<div class="page-toolbar">
+    <div>
+        <p class="lead-text">Kelola 5 kriteria utama dan subkriteria bobot (nilai 0.1–1.0).</p>
+    </div>
     <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalKriteria">
         <i class="bi bi-plus-lg"></i> Tambah Kriteria
     </button>
 </div>
 
 <?php if ($kriteriaRows === []): ?>
-    <div class="alert alert-warning">Belum ada data kriteria.</div>
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-list-check"></i></div>
+            <p class="mb-2 fw-semibold text-dark">Belum ada kriteria</p>
+            <p class="mb-3 small">Tambahkan kriteria utama terlebih dahulu, lalu lengkapi subkriteria bobotnya.</p>
+            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalKriteria">
+                <i class="bi bi-plus-lg"></i> Tambah Kriteria
+            </button>
+        </div>
+    </div>
 <?php endif; ?>
 
 <div class="row g-3">

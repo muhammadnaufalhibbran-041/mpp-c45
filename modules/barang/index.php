@@ -31,8 +31,10 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <p class="text-muted mb-0">Kelola stok barang gudang (tambah, ubah, hapus, import CSV).</p>
+<div class="page-toolbar">
+    <div>
+        <p class="lead-text">Kelola stok barang gudang — tambah, ubah, hapus, atau impor massal via CSV.</p>
+    </div>
     <div class="d-flex flex-wrap gap-2">
         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalImportCsv">
             <i class="bi bi-upload"></i> Import CSV
@@ -45,54 +47,67 @@ require_once __DIR__ . '/../../includes/navbar.php';
 
 <div class="card border-0 shadow-sm">
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle datatable w-100">
-                <thead>
-                <tr>
-                    <th>Kode</th>
-                    <th>Nama Barang</th>
-                    <th>Satuan</th>
-                    <th>Stok</th>
-                    <th>Dibuat</th>
-                    <th class="text-end">Aksi</th>
-                </tr>
-                </thead>
-                <tbody>
-                <?php foreach ($daftarBarang as $barang): ?>
+        <?php if ($daftarBarang === []): ?>
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-box-seam"></i></div>
+                <p class="mb-2 fw-semibold text-dark">Belum ada barang</p>
+                <p class="mb-3 small">Tambah satu per satu atau impor massal melalui CSV.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalBarang">
+                    <i class="bi bi-plus-lg"></i> Tambah Barang
+                </button>
+            </div>
+        <?php else: ?>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle datatable w-100">
+                    <thead>
                     <tr>
-                        <td><?= e((string) $barang['kode_brg']) ?></td>
-                        <td><?= e((string) $barang['nm_brg']) ?></td>
-                        <td><?= e((string) $barang['satuan']) ?></td>
-                        <td><?= e((string) $barang['stok']) ?></td>
-                        <td><?= e((string) $barang['created_at']) ?></td>
-                        <td class="text-end text-nowrap">
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-outline-primary btn-edit-barang"
-                                data-bs-toggle="modal"
-                                data-bs-target="#modalBarang"
-                                data-id="<?= e((string) $barang['id']) ?>"
-                                data-kode="<?= e((string) $barang['kode_brg']) ?>"
-                                data-nama="<?= e((string) $barang['nm_brg']) ?>"
-                                data-satuan="<?= e((string) $barang['satuan']) ?>"
-                                data-stok="<?= e((string) $barang['stok']) ?>"
-                            >
-                                <i class="bi bi-pencil"></i>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-outline-danger btn-hapus-barang"
-                                data-kode="<?= e((string) $barang['kode_brg']) ?>"
-                                data-nama="<?= e((string) $barang['nm_brg']) ?>"
-                            >
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </td>
+                        <th>Kode</th>
+                        <th>Nama Barang</th>
+                        <th>Satuan</th>
+                        <th>Stok</th>
+                        <th>Dibuat</th>
+                        <th class="text-end">Aksi</th>
                     </tr>
-                <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($daftarBarang as $barang): ?>
+                        <tr>
+                            <td><?= e((string) $barang['kode_brg']) ?></td>
+                            <td><?= e((string) $barang['nm_brg']) ?></td>
+                            <td><?= e((string) $barang['satuan']) ?></td>
+                            <td><?= e((string) $barang['stok']) ?></td>
+                            <td><?= e((string) $barang['created_at']) ?></td>
+                            <td class="text-end text-nowrap">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-primary btn-edit-barang"
+                                    title="Ubah barang"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalBarang"
+                                    data-id="<?= e((string) $barang['id']) ?>"
+                                    data-kode="<?= e((string) $barang['kode_brg']) ?>"
+                                    data-nama="<?= e((string) $barang['nm_brg']) ?>"
+                                    data-satuan="<?= e((string) $barang['satuan']) ?>"
+                                    data-stok="<?= e((string) $barang['stok']) ?>"
+                                >
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-danger btn-hapus-barang"
+                                    title="Hapus barang"
+                                    data-kode="<?= e((string) $barang['kode_brg']) ?>"
+                                    data-nama="<?= e((string) $barang['nm_brg']) ?>"
+                                >
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 

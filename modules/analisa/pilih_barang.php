@@ -41,19 +41,28 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <p class="text-muted mb-0">
-        Centang barang yang sudah ditransformasi untuk dijadikan data latih C4.5.
-        Saat ini terpilih: <strong><?= e((string) $filterCount) ?></strong> barang.
-    </p>
+<div class="page-toolbar">
+    <div>
+        <p class="lead-text">
+            Centang barang yang sudah ditransformasi untuk dijadikan data latih C4.5.
+            Saat ini terpilih: <strong><?= e((string) $filterCount) ?></strong> barang.
+        </p>
+    </div>
     <a class="btn btn-outline-secondary btn-sm" href="<?= e(url('modules/analisa/hasil.php')) ?>">
         <i class="bi bi-diagram-3"></i> Lihat Hasil
     </a>
 </div>
 
 <?php if ($daftarBarang === []): ?>
-    <div class="alert alert-warning">
-        Belum ada data transformasi. Lakukan pembobotan barang terlebih dahulu.
+    <div class="card border-0 shadow-sm">
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-sliders"></i></div>
+            <p class="mb-2 fw-semibold text-dark">Belum ada data transformasi</p>
+            <p class="mb-3 small">Lakukan pembobotan barang terlebih dahulu agar data siap dianalisis.</p>
+            <a class="btn btn-primary btn-sm" href="<?= e(url('modules/bobot/index.php')) ?>">
+                <i class="bi bi-sliders"></i> Ke Pembobotan
+            </a>
+        </div>
     </div>
 <?php else: ?>
     <form method="post" action="<?= e(url('modules/analisa/proses_filter.php')) ?>" class="card border-0 shadow-sm mb-3">
@@ -117,18 +126,20 @@ require_once __DIR__ . '/../../includes/navbar.php';
         </div>
     </form>
 
-    <form method="post" action="<?= e(url('modules/analisa/proses_c45.php')) ?>" class="d-flex flex-wrap gap-2">
+    <form method="post" action="<?= e(url('modules/analisa/proses_c45.php')) ?>" id="formProsesC45" class="d-flex flex-wrap gap-2 align-items-center">
         <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
         <button
             type="submit"
-            class="btn btn-success"
+            class="btn btn-primary"
+            id="btnProsesC45"
             <?= $filterCount < 2 ? 'disabled' : '' ?>
-            onclick="return confirm('Jalankan perhitungan Decision Tree C4.5 pada data terfilter?');"
         >
             <i class="bi bi-play-fill"></i> Proses C4.5
         </button>
         <?php if ($filterCount < 2): ?>
-            <span class="text-muted small align-self-center">Simpan minimal 2 barang pada filter sebelum proses.</span>
+            <span class="text-muted small">Simpan minimal 2 barang pada filter sebelum proses.</span>
+        <?php else: ?>
+            <span class="text-muted small">Perhitungan bisa memakan waktu sebentar — jangan tutup halaman.</span>
         <?php endif; ?>
     </form>
 <?php endif; ?>

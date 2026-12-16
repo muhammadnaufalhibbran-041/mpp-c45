@@ -38,58 +38,68 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <p class="text-muted mb-0">
-        Detail perhitungan node, aturan IF–THEN, dan diagram pohon keputusan.
-        <?php if (!empty($meta['jumlah_data'])): ?>
-            Data latih: <strong><?= e((string) $meta['jumlah_data']) ?></strong>
-            <?php if (!empty($meta['generated_at'])): ?>
-                · <?= e((string) $meta['generated_at']) ?>
+<div class="page-toolbar">
+    <div>
+        <p class="lead-text">
+            Detail perhitungan node, aturan IF–THEN, dan diagram pohon keputusan.
+            <?php if (!empty($meta['jumlah_data'])): ?>
+                Data latih: <strong><?= e((string) $meta['jumlah_data']) ?></strong>
+                <?php if (!empty($meta['generated_at'])): ?>
+                    · <?= e((string) $meta['generated_at']) ?>
+                <?php endif; ?>
             <?php endif; ?>
-        <?php endif; ?>
-    </p>
+        </p>
+    </div>
     <a class="btn btn-outline-primary btn-sm" href="<?= e(url('modules/analisa/pilih_barang.php')) ?>">
         <i class="bi bi-arrow-left"></i> Kembali ke Filter
     </a>
 </div>
 
 <?php if ($hasilRows === [] && !is_array($tree)): ?>
-    <div class="alert alert-warning">
-        Belum ada hasil C4.5. Pilih data latih lalu jalankan proses perhitungan.
+    <div class="card border-0 shadow-sm">
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-diagram-3"></i></div>
+            <p class="mb-2 fw-semibold text-dark">Belum ada hasil C4.5</p>
+            <p class="mb-3 small">Pilih data latih di filter, lalu jalankan proses perhitungan.</p>
+            <a class="btn btn-primary btn-sm" href="<?= e(url('modules/analisa/pilih_barang.php')) ?>">
+                <i class="bi bi-funnel"></i> Ke Filter Data
+            </a>
+        </div>
     </div>
 <?php else: ?>
 
     <?php if (is_array($matrix)): ?>
         <div class="row g-3 mb-4">
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm h-100">
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 metric-hero h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Accuracy</div>
-                        <div class="fs-4 fw-semibold"><?= e(number_format((float) $matrix['accuracy'], 2)) ?>%</div>
+                        <div class="stat-label">Accuracy</div>
+                        <div class="stat-value"><?= e(number_format((float) $matrix['accuracy'], 2)) ?>%</div>
+                        <div class="small mt-2" style="color: rgba(255,255,255,.65);">Metrik utama model</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm h-100">
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 stat-card stat-card-teal h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Precision</div>
-                        <div class="fs-4 fw-semibold"><?= e(number_format((float) $matrix['precision'], 2)) ?>%</div>
+                        <div class="stat-label">Precision</div>
+                        <div class="stat-value"><?= e(number_format((float) $matrix['precision'], 2)) ?>%</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm h-100">
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 stat-card stat-card-green h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Recall</div>
-                        <div class="fs-4 fw-semibold"><?= e(number_format((float) $matrix['recall'], 2)) ?>%</div>
+                        <div class="stat-label">Recall</div>
+                        <div class="stat-value"><?= e(number_format((float) $matrix['recall'], 2)) ?>%</div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm h-100">
+            <div class="col-md-6 col-xl-3">
+                <div class="card border-0 stat-card stat-card-amber h-100">
                     <div class="card-body">
-                        <div class="text-muted small">F1-Score</div>
-                        <div class="fs-4 fw-semibold"><?= e(number_format((float) $matrix['f1_score'], 2)) ?>%</div>
+                        <div class="stat-label">F1-Score</div>
+                        <div class="stat-value"><?= e(number_format((float) $matrix['f1_score'], 2)) ?>%</div>
                     </div>
                 </div>
             </div>

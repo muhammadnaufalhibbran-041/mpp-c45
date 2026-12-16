@@ -86,9 +86,11 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
-    <p class="text-muted mb-0">Laporan stok, klasifikasi C4.5, dan riwayat permintaan.</p>
-    <button type="button" class="btn btn-outline-secondary btn-sm" id="btnPrintLaporan">
+<div class="page-toolbar no-print">
+    <div>
+        <p class="lead-text">Laporan stok, klasifikasi C4.5, dan riwayat permintaan — siap diekspor atau dicetak.</p>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="btnPrintLaporan">
         <i class="bi bi-printer"></i> Print Halaman
     </button>
 </div>

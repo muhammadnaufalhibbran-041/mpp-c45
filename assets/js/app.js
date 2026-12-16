@@ -1,7 +1,41 @@
 /* global jQuery, bootstrap */
 $(function () {
+    function setSidebarOpen(isOpen) {
+        $('#sidebar').toggleClass('is-open', isOpen);
+        $('#sidebarBackdrop').toggleClass('is-visible', isOpen).attr('aria-hidden', isOpen ? 'false' : 'true');
+        $('body').toggleClass('overflow-hidden', isOpen && window.matchMedia('(max-width: 991.98px)').matches);
+    }
+
     $('#sidebarToggle').on('click', function () {
-        $('#sidebar').toggleClass('is-open');
+        setSidebarOpen(true);
+    });
+
+    $('#sidebarClose, #sidebarBackdrop').on('click', function () {
+        setSidebarOpen(false);
+    });
+
+    $(window).on('resize', function () {
+        if (window.matchMedia('(min-width: 992px)').matches) {
+            setSidebarOpen(false);
+        }
+    });
+
+    $('.alert[data-autohide="true"]').each(function () {
+        const alertEl = this;
+        window.setTimeout(function () {
+            const instance = bootstrap.Alert.getOrCreateInstance(alertEl);
+            instance.close();
+        }, 4500);
+    });
+
+    $('#formProsesC45').on('submit', function (event) {
+        if (!window.confirm('Jalankan perhitungan Decision Tree C4.5 pada data terfilter? Halaman mungkin sebentar tidak responsif.')) {
+            event.preventDefault();
+            return;
+        }
+        const $btn = $('#btnProsesC45');
+        $btn.prop('disabled', true).addClass('btn-loading');
+        $btn.html('<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Memproses…');
     });
 
     if ($.fn.DataTable) {
@@ -43,7 +77,7 @@ $(function () {
     $(document).on('click', '.btn-hapus-barang', function () {
         const kode = String($(this).data('kode') || '');
         const nama = String($(this).data('nama') || '');
-        if (!window.confirm('Hapus barang "' + nama + '" (' + kode + ')?')) {
+        if (!window.confirm('Yakin hapus barang "' + nama + '" (' + kode + ')? Data terkait bobot/transformasi ikut terhapus.')) {
             return;
         }
         $('#hapusKodeBrg').val(kode);
@@ -72,7 +106,7 @@ $(function () {
 
     $(document).on('click', '.btn-hapus-kriteria', function () {
         const kode = String($(this).data('kode') || '');
-        if (!window.confirm('Hapus kriteria ' + kode + ' beserta seluruh subkriterianya?')) {
+        if (!window.confirm('Yakin hapus kriteria ' + kode + ' beserta seluruh subkriterianya?')) {
             return;
         }
         $('#hapusKodeKriteria').val(kode);
@@ -104,7 +138,7 @@ $(function () {
     $(document).on('click', '.btn-hapus-subkriteria', function () {
         const id = String($(this).data('id') || '');
         const nama = String($(this).data('nama') || '');
-        if (!window.confirm('Hapus subkriteria "' + nama + '"?')) {
+        if (!window.confirm('Yakin hapus subkriteria "' + nama + '"?')) {
             return;
         }
         $('#hapusSubId').val(id);

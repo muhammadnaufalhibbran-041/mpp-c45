@@ -59,14 +59,27 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
+<div class="page-toolbar">
+    <div>
+        <p class="lead-text">
+            <?php if ($role === 'user'): ?>
+                Ajukan permintaan barang yang sudah diprediksi layak, lalu pantau statusnya di sini.
+            <?php else: ?>
+                Validasi permintaan user — terima untuk memotong stok, atau tolak jika tidak sesuai.
+            <?php endif; ?>
+        </p>
+    </div>
+</div>
+
 <?php if ($role === 'user'): ?>
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-header bg-white fw-semibold">Ajukan Permintaan Barang</div>
         <div class="card-body">
             <?php if ($barangLayak === []): ?>
-                <div class="alert alert-warning mb-0">
-                    Belum ada barang berprediksi <strong>Layak</strong> dengan stok tersedia.
-                    Menunggu admin menyelesaikan analisa C4.5.
+                <div class="empty-state py-4">
+                    <div class="empty-state-icon"><i class="bi bi-cart-x"></i></div>
+                    <p class="mb-1 fw-semibold text-dark">Belum ada barang layak</p>
+                    <p class="mb-0 small">Menunggu admin menyelesaikan analisa C4.5 dan stok tersedia.</p>
                 </div>
             <?php else: ?>
                 <form method="post" action="<?= e(url('modules/permintaan/proses.php')) ?>" id="formPermintaan" novalidate>
@@ -171,16 +184,16 @@ require_once __DIR__ . '/../../includes/navbar.php';
                                         <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                         <input type="hidden" name="action" value="terima">
                                         <input type="hidden" name="id" value="<?= e((string) $row['id']) ?>">
-                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Terima permintaan dan potong stok?');">
-                                            Terima
+                                        <button type="submit" class="btn btn-sm btn-success" title="Terima &amp; potong stok" onclick="return confirm('Yakin terima permintaan ini dan potong stok gudang?');">
+                                            <i class="bi bi-check2"></i> Terima
                                         </button>
                                     </form>
                                     <form method="post" action="<?= e(url('modules/permintaan/proses.php')) ?>" class="d-inline">
                                         <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                         <input type="hidden" name="action" value="tolak">
                                         <input type="hidden" name="id" value="<?= e((string) $row['id']) ?>">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Tolak permintaan ini?');">
-                                            Tolak
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Tolak permintaan" onclick="return confirm('Yakin tolak permintaan ini? Stok tidak akan berubah.');">
+                                            <i class="bi bi-x-lg"></i> Tolak
                                         </button>
                                     </form>
                                 <?php else: ?>

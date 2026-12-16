@@ -21,6 +21,7 @@
 | **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[x] Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
 | **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[x] Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
 | **Fase 6** | Dashboard, Laporan, & QA Audit | `[x] Selesai` | Grafik analitik Dashboard, modul cetak/export laporan, serta audit akhir Clean Code & OWASP. | 
+| **Fase 7** | UI/UX Polish & Visual Design System | `[x] Selesai` | Design tokens, login premium, shell layout refined, komponen ramah pengguna, empty/loading states, polish responsif & aksesibilitas. | 
 
 ## Detail Rencana Kerja & Checklist per Fase
 
@@ -150,3 +151,61 @@
 
 **Definition of Done (DoD) Fase 6:**
 * [x] Seluruh fitur berjalan stabil di PHP 8.1+ tanpa *Notice/Warning*, siap dipresentasikan atau di-deploy ke server lokal/produksi.
+
+---
+
+### Fase 7: UI/UX Polish & Visual Design System (User-Friendly)
+
+*Tujuan: Mengubah aplikasi dari “fungsional Bootstrap default” menjadi antarmuka gudang yang rapi, tenang, mudah dipahami, dan nyaman dipakai sehari-hari — tanpa mengubah logika bisnis Fase 1–6.*
+
+**Arah desain (design direction):**
+* Tema **Warehouse Calm Ops** — bukan dark-mode generic, bukan ungu/AI-gradient.
+* Palet: slate gelap untuk sidebar (`#0F2744`), permukaan konten soft mist (`#F3F6FA`), aksen teal operasional (`#0D9488`), teks primer `#0F172A`, sukses/bahaya tetap semantik Bootstrap tapi diselaraskan.
+* Tipografi: **Plus Jakarta Sans** (UI) + **Source Serif 4** hanya untuk judul brand di login (hierarki jelas, bukan koran padat).
+* Satu komposisi per viewport: fokus pada pekerjaan user, kurangi “dashboard noise”.
+* Gerakan ringan (2–3): fade-in konten, hover elevate kartu, transisi sidebar — halus, bukan animasi berlebih.
+* Kontras tombol/export wajib tinggi (teks putih di solid color).
+
+* **Task 7.1: Design Tokens & Global Visual System (`assets/css/custom.css`)**
+  * [x] Definisikan CSS variables lengkap: warna, radius, shadow, spacing, font.
+  * [x] Samakan tampilan `card`, `btn`, `badge`, `table`, `form-control`, `alert`, `nav-tabs` agar konsisten di semua modul.
+  * [x] Perhalus sticky sidebar + topbar (elevasi, blur ringan topbar, active state menu lebih jelas).
+
+* **Task 7.2: Login Experience (`modules/auth/login.php`)**
+  * [x] Redesign login menjadi satu komposisi hero: brand kuat, form bersih, background atmosfer (gradien + pola halus terkait gudang/inventory — bukan flat putih polos).
+  * [x] Tambahkan helper teks singkat (akses role) tanpa membocorkan kredensial default di produksi; untuk demo lokal boleh hint aman.
+  * [x] Feedback error/sukses lebih ramah (ikon + copy singkat).
+
+* **Task 7.3: App Shell & Navigasi (header/sidebar/navbar/footer)**
+  * [x] Sidebar: brand block lebih kuat, grouping menu (Master / Analisa / Operasional), ikon + label rapi, active indicator.
+  * [x] Topbar: judul halaman + breadcrumb sederhana + identitas user yang lebih jelas.
+  * [x] Mobile: overlay sidebar + backdrop, tombol tutup, tidak “loncat” layout.
+
+* **Task 7.4: Dashboard & Kartu Statistik yang Mudah Dibaca**
+  * [x] Kartu metrik dengan ikon semantik, warna soft, angka lebih menonjol, label sekunder singkat.
+  * [x] Chart kelayakan dengan legend/label yang jelas + empty state jika belum ada data transformasi.
+  * [x] Aksi cepat (CTA) diprioritaskan sesuai role (Admin vs User).
+
+* **Task 7.5: Modul Kerja (Barang, Kriteria, Bobot, Analisa, Permintaan, Laporan)**
+  * [x] Seragamkan page header: judul, deskripsi 1 kalimat, kelompok aksi kanan (Tambah / Import / Proses).
+  * [x] Tabel: spacing nyaman, status badge kontras, tombol aksi ikon + tooltip/`title`.
+  * [x] Form/modal: label jelas, hint stok/bobot, tombol primary vs secondary tegas.
+  * [x] Analisa C4.5 & Confusion Matrix: visual hierarchy metrik (kartu besar Accuracy, sekunder Precision/Recall/F1).
+  * [x] Laporan: tombol Excel/PDF/Print tetap solid kontras; tab laporan lebih “segmented control”.
+
+* **Task 7.6: Empty States, Feedback, & Micro-UX**
+  * [x] Empty state ramah (ilustrasi sederhana CSS/ikon + CTA) saat data kosong.
+  * [x] Flash message lebih menonjol tapi tidak mengganggu; auto-dismiss opsional via jQuery.
+  * [x] Confirm hapus/terima tetap ada; copy lebih manusiawi (“Yakin terima permintaan dan potong stok?”).
+  * [x] Loading hint ringan pada aksi berat (Proses C4.5) agar user tidak mengira aplikasi hang.
+
+* **Task 7.7: Responsive, Accessibility & Visual QA**
+  * [x] Uji desktop + tablet + mobile untuk shell, tabel (scroll), form, modal.
+  * [x] Pastikan kontras teks/tombol memenuhi keterbacaan (terutama badge & export buttons).
+  * [x] Fokus keyboard terlihat di kontrol utama; jangan andalkan warna saja untuk status.
+
+**Definition of Done (DoD) Fase 7:**
+* [x] Login dan app shell terasa “satu produk” (bukan template Bootstrap mentah).
+* [x] Admin dan User dapat menyelesaikan tugas utama dengan lebih sedikit kebingungan visual.
+* [x] Tampilan konsisten di semua modul, nyaman di-scroll (sidebar/topbar sticky), dan tombol penting selalu kontras.
+* [x] Tidak merusak keamanan OWASP / alur bisnis Fase 1–6; PHPUnit tetap hijau.

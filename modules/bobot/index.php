@@ -56,16 +56,25 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<div class="mb-3">
-    <p class="text-muted mb-0">
-        Pilih barang, isi 5 subkriteria (bobot terisi otomatis), tentukan status aktual, lalu simpan.
-        Sistem mengonversi bobot ke biner (<code>&ge; 0.5 → 1</code>, <code>&lt; 0.5 → 0</code>).
-    </p>
+<div class="page-toolbar">
+    <div>
+        <p class="lead-text">
+            Pilih barang, isi 5 subkriteria (bobot terisi otomatis), tentukan status aktual, lalu simpan.
+            Sistem mengonversi bobot ke biner (<code>&ge; 0.5 → 1</code>, <code>&lt; 0.5 → 0</code>).
+        </p>
+    </div>
 </div>
 
 <?php if ($daftarBarang === []): ?>
-    <div class="alert alert-warning">
-        Belum ada data barang. Tambahkan barang terlebih dahulu di menu Data Barang.
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-boxes"></i></div>
+            <p class="mb-2 fw-semibold text-dark">Belum ada data barang</p>
+            <p class="mb-3 small">Tambahkan barang di menu Data Barang sebelum melakukan pembobotan.</p>
+            <a class="btn btn-primary btn-sm" href="<?= e(url('modules/barang/index.php')) ?>">
+                <i class="bi bi-box-arrow-up-right"></i> Ke Data Barang
+            </a>
+        </div>
     </div>
 <?php else: ?>
     <div class="card border-0 shadow-sm mb-4">
@@ -161,50 +170,62 @@ require_once __DIR__ . '/../../includes/navbar.php';
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white fw-semibold">Pratinjau Transformasi Data Biner</div>
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle datatable w-100">
-                <thead>
-                <tr>
-                    <th>Kode</th>
-                    <th>Nama Barang</th>
-                    <th>K1</th>
-                    <th>K2</th>
-                    <th>K3</th>
-                    <th>K4</th>
-                    <th>K5</th>
-                    <th>Status Aktual</th>
-                    <th>Prediksi</th>
-                </tr>
-                </thead>
-                <tbody>
-                <?php foreach ($transformasiRows as $row): ?>
+        <?php if ($transformasiRows === []): ?>
+            <div class="empty-state py-4">
+                <div class="empty-state-icon"><i class="bi bi-table"></i></div>
+                <p class="mb-1 fw-semibold text-dark">Belum ada data transformasi</p>
+                <p class="mb-0 small">Simpan pembobotan barang agar pratinjau biner muncul di sini.</p>
+            </div>
+        <?php else: ?>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle datatable w-100">
+                    <thead>
                     <tr>
-                        <td><?= e((string) $row['kode_brg']) ?></td>
-                        <td><?= e((string) $row['nm_brg']) ?></td>
-                        <td><?= e((string) $row['k1_biner']) ?></td>
-                        <td><?= e((string) $row['k2_biner']) ?></td>
-                        <td><?= e((string) $row['k3_biner']) ?></td>
-                        <td><?= e((string) $row['k4_biner']) ?></td>
-                        <td><?= e((string) $row['k5_biner']) ?></td>
-                        <td>
-                            <?php if ((string) $row['status_aktual'] === 'Layak'): ?>
-                                <span class="badge text-bg-success">Layak</span>
-                            <?php else: ?>
-                                <span class="badge text-bg-danger">Tidak Layak</span>
-                            <?php endif; ?>
-                        </td>
-                        <td>
-                            <?php if ($row['status_prediksi'] === null || $row['status_prediksi'] === ''): ?>
-                                <span class="text-muted">—</span>
-                            <?php else: ?>
-                                <?= e((string) $row['status_prediksi']) ?>
-                            <?php endif; ?>
-                        </td>
+                        <th>Kode</th>
+                        <th>Nama Barang</th>
+                        <th>K1</th>
+                        <th>K2</th>
+                        <th>K3</th>
+                        <th>K4</th>
+                        <th>K5</th>
+                        <th>Status Aktual</th>
+                        <th>Prediksi</th>
                     </tr>
-                <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($transformasiRows as $row): ?>
+                        <tr>
+                            <td><?= e((string) $row['kode_brg']) ?></td>
+                            <td><?= e((string) $row['nm_brg']) ?></td>
+                            <td><?= e((string) $row['k1_biner']) ?></td>
+                            <td><?= e((string) $row['k2_biner']) ?></td>
+                            <td><?= e((string) $row['k3_biner']) ?></td>
+                            <td><?= e((string) $row['k4_biner']) ?></td>
+                            <td><?= e((string) $row['k5_biner']) ?></td>
+                            <td>
+                                <?php if ((string) $row['status_aktual'] === 'Layak'): ?>
+                                    <span class="badge text-bg-success">Layak</span>
+                                <?php else: ?>
+                                    <span class="badge text-bg-danger">Tidak Layak</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?php if ($row['status_prediksi'] === null || $row['status_prediksi'] === ''): ?>
+                                    <span class="text-muted">—</span>
+                                <?php else: ?>
+                                    <?php if ((string) $row['status_prediksi'] === 'Layak'): ?>
+                                        <span class="badge text-bg-success">Layak</span>
+                                    <?php else: ?>
+                                        <span class="badge text-bg-danger">Tidak Layak</span>
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 
