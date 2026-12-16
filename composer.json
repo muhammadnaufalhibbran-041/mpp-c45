@@ -13,7 +13,8 @@
             "config/helpers.php",
             "helpers/barang_helpers.php",
             "helpers/kriteria_helpers.php",
-            "helpers/bobot_helpers.php"
+            "helpers/bobot_helpers.php",
+            "helpers/c45_helpers.php"
         ]
     },
     "autoload-dev": {

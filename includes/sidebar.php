@@ -41,6 +41,7 @@ if (!function_exists('renderNavItem')) {
                 renderNavItem('barang', url('modules/barang/index.php'), 'bi-boxes', 'Data Barang', $activeMenu);
                 renderNavItem('kriteria', url('modules/kriteria/index.php'), 'bi-list-check', 'Kriteria', $activeMenu);
                 renderNavItem('bobot', url('modules/bobot/index.php'), 'bi-sliders', 'Pembobotan', $activeMenu);
+                renderNavItem('analisa', url('modules/analisa/pilih_barang.php'), 'bi-diagram-3', 'Analisa C4.5', $activeMenu);
             }
             ?>
         </ul>

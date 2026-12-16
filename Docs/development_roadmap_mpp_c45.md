@@ -18,7 +18,7 @@
 | **Fase 1** | Fondasi, Database, & Keamanan Inti | `[x] Selesai` | Struktur folder `MPP_C45`, skema SQL `atk`, koneksi PDO, helper keamanan (OWASP), & sistem Login/RBAC. | 
 | **Fase 2** | Layout UI & Data Master | `[x] Selesai` | Template Bootstrap 5 responsif, CRUD Barang (+ Import CSV), serta CRUD 5 Kriteria & 50 Subkriteria. | 
 | **Fase 3** | Pembobotan & Transformasi Data | `[x] Selesai` | Form pembobotan interaktif (jQuery auto-fill), penyimpanan bobot, & konversi otomatis ke biner (`1`/`0`). | 
-| **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[ ] Belum Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
+| **Fase 4** | Filter Data & Engine Decision Tree C4.5 | `[x] Selesai` | Fitur centang barang latih, algoritma rekursif C4.5 (Entropy, Gain Ratio), & visualisasi pohon keputusan. | 
 | **Fase 5** | Evaluasi Model & Transaksi Permintaan | `[ ] Belum Selesai` | Perhitungan Confusion Matrix, modul pengajuan & persetujuan stok barang (dengan DB Transaction). | 
 | **Fase 6** | Dashboard, Laporan, & QA Audit | `[ ] Belum Selesai` | Grafik analitik Dashboard, modul cetak/export laporan, serta audit akhir Clean Code & OWASP. | 
 
@@ -95,20 +95,20 @@
 *Tujuan: Membangun inti kecerdasan buatan/klasifikasi sistem menggunakan PHP murni.*
 
 * **Task 4.1: Modul Pilih / Filter Barang (`modules/analisa/pilih_barang.php`)**
-  * [ ] Tampilkan daftar barang yang sudah memiliki data transformasi dengan fitur checkbox individual dan `#checkAll` (jQuery).
-  * [ ] Simpan daftar `kode_brg` terpilih ke tabel `filter_pilih_barang`.
+  * [x] Tampilkan daftar barang yang sudah memiliki data transformasi dengan fitur checkbox individual dan `#checkAll` (jQuery).
+  * [x] Simpan daftar `kode_brg` terpilih ke tabel `filter_pilih_barang`.
 
 * **Task 4.2: Engine Perhitungan C4.5 (`modules/analisa/proses_c45.php`)**
-  * [ ] Implementasikan fungsi `hitungEntropy()`, `hitungGain()`, `hitungSplitInfo()`, dan `hitungGainRatio()` dengan penanganan kasus pembagian nol (`0`).
-  * [ ] Bangun algoritma rekursif pembentuk pohon keputusan (menentukan *Root Node*, *Internal Node*, hingga *Leaf Node* berdasarkan *Gain Ratio* tertinggi).
-  * [ ] Simpan rincian perhitungan setiap node ke tabel `hasil_perhitungan`.
+  * [x] Implementasikan fungsi `hitungEntropy()`, `hitungGain()`, `hitungSplitInfo()`, dan `hitungGainRatio()` dengan penanganan kasus pembagian nol (`0`).
+  * [x] Bangun algoritma rekursif pembentuk pohon keputusan (menentukan *Root Node*, *Internal Node*, hingga *Leaf Node* berdasarkan *Gain Ratio* tertinggi).
+  * [x] Simpan rincian perhitungan setiap node ke tabel `hasil_perhitungan`.
 
 * **Task 4.3: Visualisasi Hasil & Pohon Keputusan (`modules/analisa/hasil.php`)**
-  * [ ] Tampilkan tabel detail perhitungan Entropy, Gain, Split Info, dan Gain Ratio per node.
-  * [ ] Render struktur pohon keputusan (`IF ... THEN ...`) dan diagram pohon berbasis CSS/HTML yang mudah dibaca.
+  * [x] Tampilkan tabel detail perhitungan Entropy, Gain, Split Info, dan Gain Ratio per node.
+  * [x] Render struktur pohon keputusan (`IF ... THEN ...`) dan diagram pohon berbasis CSS/HTML yang mudah dibaca.
 
 **Definition of Done (DoD) Fase 4:**
-* [ ] Perhitungan C4.5 menghasilkan nilai matematis yang akurat dan konsisten tanpa error `NAN` atau `DivisionByZeroError`.
+* [x] Perhitungan C4.5 menghasilkan nilai matematis yang akurat dan konsisten tanpa error `NAN` atau `DivisionByZeroError`.
 
 ---
 
